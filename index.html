@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIDOX AI Studio</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0b1220;
+    color:white;
+}
+
+.app{
+    max-width:500px;
+    margin:auto;
+    padding:15px;
+}
+
+.header{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.card{
+    background:#111a2e;
+    padding:15px;
+    border-radius:20px;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:10px;
+}
+
+.tab{
+    flex:1;
+    padding:10px;
+    background:#1c2a46;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.active{
+    background:#7c3aed;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border-radius:12px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#7c3aed,#06b6d4);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+img{
+    width:100%;
+    margin-top:15px;
+    border-radius:15px;
+    display:none;
+    object-fit:contain;
+    background:#0f172a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">🔥 BIDOX AI Studio</div>
+
+<div class="card">
+
+<div class="tabs">
+    <div class="tab active" onclick="setMode('banner',event)">🎮 بنر</div>
+    <div class="tab" onclick="setMode('avatar',event)">👤 افتار</div>
+</div>
+
+<input id="prompt" placeholder="اكتب وصف الصورة...">
+
+<select id="style">
+    <option value="">🎨 عادي</option>
+    <option value="neon cyberpunk style">🌈 نيون</option>
+    <option value="anime style">🎌 أنمي</option>
+    <option value="realistic ultra detailed">📸 واقعي</option>
+    <option value="cyberpunk futuristic">🤖 سايبربانك</option>
+</select>
+
+<button onclick="generate()">🚀 توليد الصورة</button>
+
+<img id="img">
+
+<a id="download">
+    <button>⬇️ تحميل الصورة</button>
+</a>
+
+</div>
+</div>
+
+<script>
+
+let mode="banner";
+
+function setMode(m,e){
+    mode=m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    e.target.classList.add("active");
+}
+
+function generate(){
+
+    let prompt=document.getElementById("prompt").value;
+    let style=document.getElementById("style").value;
+
+    if(!prompt.trim()){
+        alert("اكتب وصف!");
+        return;
+    }
+
+    let finalPrompt = `${prompt}, ${style}, high quality, detailed`;
+
+    let width, height;
+
+    if(mode==="banner"){
+        width=512;
+        height=200;
+    }else{
+        width=200;
+        height=200;
+    }
+
+    let url =
+        "https://image.pollinations.ai/prompt/" +
+        encodeURIComponent(finalPrompt) +
+        "?width=" + width + "&height=" + height;
+
+    let img=document.getElementById("img");
+    img.src=url;
+    img.style.display="block";
+
+    let a=document.getElementById("download");
+    a.href=url;
+    a.download="bidox-ai.png";
+}
+
+</script>
+
+</body>
+</html>
